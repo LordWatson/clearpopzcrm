@@ -1,0 +1,460 @@
+@import 'tailwindcss';
+
+@import 'tw-animate-css';
+
+@source '../views';
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+    /* One geometric family used with conviction (Alima §4) + DM Mono for spec labels (§7.8). */
+    --font-sans:
+        'Poppins', Arial, ui-sans-serif, system-ui, sans-serif,
+        'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
+        'Noto Color Emoji';
+    --font-display: 'Poppins', Arial, ui-sans-serif, system-ui, sans-serif;
+    --font-mono: 'DM Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    /* Alima §7.2 radius scale: sm 8 (inputs) · md 16 (cards) · lg 24 (panels) · pill (buttons). */
+    --radius-xs: 0.25rem;
+    --radius-sm: 0.375rem;
+    --radius-md: 0.4375rem;
+    --radius-lg: 0.5rem;
+    --radius-xl: 1rem;
+    --radius-2xl: 1.5rem;
+    --radius-3xl: 2rem;
+
+    /* Alima §7.2 depth: sm 0 1 2 · 6% Ink, md 0 8 24 · 10% Ink. */
+    --shadow-xs: 0 1px 2px rgb(24 23 35 / 0.06);
+    --shadow-sm: 0 1px 2px rgb(24 23 35 / 0.06);
+    --shadow-md: 0 8px 24px rgb(24 23 35 / 0.1);
+    --shadow-lg: 0 16px 40px -8px rgb(24 23 35 / 0.16);
+
+    /* Alima §7.2 motion: fast 150 · base 250 · ease (0.2, 0.8, 0.2, 1). */
+    --ease-brand: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --default-transition-duration: 150ms;
+    --default-transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary-hover: var(--primary-hover);
+
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+
+    --color-destructive: var(--destructive);
+    --color-destructive-foreground: var(--destructive-foreground);
+
+    --color-success: var(--success);
+    --color-success-foreground: var(--success-foreground);
+
+    --color-warning: var(--warning);
+    --color-warning-foreground: var(--warning-foreground);
+
+    --color-info: var(--info);
+    --color-info-foreground: var(--info-foreground);
+
+    --color-ink: var(--ink);
+    --color-ink-foreground: var(--ink-foreground);
+
+    /* Button states (§7.3): primary hover/pressed, generic pressed, disabled. */
+    --color-action-hover: var(--action-hover);
+    --color-action-pressed: var(--action-pressed);
+    --color-pressed: var(--pressed);
+    --color-disabled: var(--disabled);
+    --color-disabled-foreground: var(--disabled-foreground);
+
+    /* Decorative palette accents (§3.3) — tags, patterns, the peek, the dash. Never status. */
+    --color-signal: var(--signal);
+    --color-lilac: var(--lilac);
+    --color-lime: var(--lime);
+    --color-electric: var(--electric);
+    --color-teal: var(--teal);
+    --color-cream: var(--cream);
+    --color-logo: var(--logo);
+
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+
+    --color-chart-1: var(--chart-1);
+    --color-chart-2: var(--chart-2);
+    --color-chart-3: var(--chart-3);
+    --color-chart-4: var(--chart-4);
+    --color-chart-5: var(--chart-5);
+
+    --color-sidebar: var(--sidebar);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-ring: var(--sidebar-ring);
+
+    --animate-rise: rise 250ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+/*
+ * Alima — "Marketing brighter together." Lead with Cloud Cream; Deep Teal and Midnight Ink carry
+ * structure; the four accents are seasoning (one hero accent per layout). Values are the semantic
+ * product tokens from the brand book §7.1 — build with the token, never the raw hex.
+ */
+:root {
+    /* Masters (§3.1) */
+    --teal: #205557;
+    --ink: #181723;
+    --cream: #f5f2e8;
+    --signal: #f03d2a;
+    --electric: #4e91d4;
+    --lilac: #c9a4d8;
+    --lime: #d2e842;
+
+    --background: #f5f2e8; /* bg.canvas */
+    --foreground: #181723; /* text.primary · 15.8:1 */
+    --card: #fbfaf6; /* bg.surface */
+    --card-foreground: #181723;
+    --popover: #fbfaf6;
+    --popover-foreground: #181723;
+    --primary: #205557; /* action.brand · 7.5:1 */
+    --primary-foreground: #f5f2e8;
+    --primary-hover: #173f41; /* action.brand.hover */
+    --secondary: #ece8db;
+    --secondary-foreground: #181723;
+    --muted: #efebdf;
+    --muted-foreground: #5f5d6b; /* between text.secondary and text.muted — ≥4.8:1 on every surface */
+    --accent: #e4e9e1; /* Deep Teal 20 tint, lifted toward cream */
+    --accent-foreground: #173f41;
+    --destructive: #b52a1b; /* status.error · 5.7:1 */
+    --destructive-foreground: #fbfaf6;
+    --success: #276b43; /* status.success · 5.7:1 */
+    --success-foreground: #fbfaf6;
+    --warning: #8a5a00; /* status.warning · 5.3:1 */
+    --warning-foreground: #fbfaf6;
+    --info: #2c6cad; /* Electric Blue, darkened to text contrast (focus.ring) */
+    --info-foreground: #fbfaf6;
+    --ink-foreground: #f5f2e8;
+    --action-hover: #2e2d3a;
+    --action-pressed: #0e0d16;
+    --pressed: #ddd8c8;
+    --disabled: #cfccc4;
+    --disabled-foreground: #5f5d6b;
+    --logo: #205557; /* Teal on Cream — the primary colourway */
+    --border: #e1ddd0;
+    --input: #8c8a8f; /* border.control · 3.1:1 */
+    --ring: #2c6cad; /* focus.ring · 3px */
+    --chart-1: #205557;
+    --chart-2: #4e91d4;
+    --chart-3: #c9a4d8;
+    --chart-4: #f03d2a;
+    --chart-5: #d2e842;
+    /* The teal frame: cream on teal 7.5:1, lime on teal 6.2:1. */
+    --sidebar: #205557;
+    --sidebar-foreground: #e6ece6;
+    --sidebar-primary: #d2e842;
+    --sidebar-primary-foreground: #181723;
+    --sidebar-accent: #173f41;
+    --sidebar-accent-foreground: #f5f2e8;
+    --sidebar-border: #2e6466;
+    --sidebar-ring: #d2e842;
+}
+
+/*
+ * Dark mode is built on Midnight Ink with cream type ("Cream / Ink", 15.8:1). Deep Teal is too dark
+ * to read on Ink ("Teal / Ink — avoid"), so the brand action becomes Acid Lime ("Lime / Ink",
+ * 13:1) and the logo turns cream.
+ */
+.dark {
+    --background: #181723;
+    --foreground: #f5f2e8;
+    --card: #201f2c;
+    --card-foreground: #f5f2e8;
+    --popover: #24232f;
+    --popover-foreground: #f5f2e8;
+    --primary: #d2e842;
+    --primary-foreground: #181723;
+    --primary-hover: #e0ec84;
+    --secondary: #2b2a37;
+    --secondary-foreground: #f5f2e8;
+    --muted: #2a2936;
+    --muted-foreground: #aeacb5;
+    --accent: #23393b;
+    --accent-foreground: #cad3cb;
+    --destructive: #f28576;
+    --destructive-foreground: #181723;
+    --success: #7fc79a;
+    --success-foreground: #181723;
+    --warning: #e3b55c;
+    --warning-foreground: #181723;
+    --info: #91b8dc;
+    --info-foreground: #181723;
+    --ink: #0f0e17;
+    --ink-foreground: #f5f2e8;
+    --action-hover: #e7e3d6;
+    --action-pressed: #d9d4c4;
+    --pressed: #3a3946;
+    --disabled: #2f2e3b;
+    --disabled-foreground: #8e8c96;
+    --logo: #f5f2e8;
+    --border: #33323f;
+    --input: #6b6977;
+    --ring: #6fa4d8;
+    --chart-1: #d2e842;
+    --chart-2: #6fa4d8;
+    --chart-3: #c9a4d8;
+    --chart-4: #f16150;
+    --chart-5: #a0b3ae;
+    --sidebar: #16393b;
+    --sidebar-foreground: #dfe6df;
+    --sidebar-primary: #d2e842;
+    --sidebar-primary-foreground: #181723;
+    --sidebar-accent: #102a2c;
+    --sidebar-accent-foreground: #f5f2e8;
+    --sidebar-border: #24494b;
+    --sidebar-ring: #d2e842;
+}
+
+@layer base {
+    * {
+        @apply border-border;
+    }
+
+    html {
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+    }
+
+    body {
+        @apply bg-background text-foreground;
+    }
+
+    ::selection {
+        background: color-mix(in srgb, var(--lime) 55%, transparent);
+        color: var(--ink);
+    }
+
+    /* Headlines: sentence case, flush left, tight leading, negative tracking (§4.4). */
+    h1,
+    h2,
+    h3 {
+        text-wrap: balance;
+    }
+
+    * {
+        scrollbar-width: thin;
+        scrollbar-color: color-mix(in srgb, var(--foreground) 18%, transparent)
+            transparent;
+    }
+}
+
+@layer utilities {
+    /* Display type: Poppins SemiBold, tight (§4.3 — Display/H1 at -2%/-1%). */
+    .font-display {
+        font-family: var(--font-display);
+        font-weight: 600;
+        letter-spacing: -0.02em;
+    }
+
+    /* Spec-sheet label: DM Mono, caps, tracked (§4.3 Eyebrow / §7.8). */
+    .eyebrow {
+        font-family: var(--font-mono);
+        font-size: 0.6875rem;
+        line-height: 1rem;
+        font-weight: 500;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+    }
+
+    /* The Alima spectrum (§3.8): fixed order, hero bands and loaders only — never behind text. */
+    .bg-spectrum {
+        background-image: linear-gradient(
+            90deg,
+            var(--ink) 0%,
+            var(--signal) 16%,
+            var(--electric) 33%,
+            var(--lilac) 50%,
+            var(--lime) 66%,
+            var(--teal) 83%,
+            var(--cream) 100%
+        );
+    }
+
+    .shadow-paper {
+        box-shadow: 0 8px 24px rgb(24 23 35 / 0.1);
+    }
+
+    @keyframes rise {
+        from {
+            opacity: 0;
+            transform: translateY(6px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .animate-rise {
+            animation: none;
+        }
+    }
+}
+
+/*
+ * Landing page motion (welcome.tsx only). Namespaced `hm-*` as in Alima so it never leaks into the
+ * calm app surfaces; everything is switched off under prefers-reduced-motion.
+ */
+@layer utilities {
+    .hm-screen {
+        animation: hm-fade-up 380ms var(--ease-brand);
+    }
+    .hm-word {
+        display: inline-block;
+        animation: hm-word-in 500ms var(--ease-brand);
+    }
+    .hm-marquee {
+        animation: hm-marquee 34s linear infinite;
+    }
+    .hm-toast {
+        animation:
+            hm-pop-in 600ms both var(--ease-brand),
+            hm-floaty 5.5s 1s ease-in-out infinite;
+    }
+    .hm-toast-1 {
+        animation-delay: 0ms, 0.9s;
+    }
+    .hm-toast-2 {
+        animation-delay: 400ms, 1.3s;
+    }
+    .hm-toast-3 {
+        animation-delay: 800ms, 1.7s;
+    }
+    .hm-toast-4 {
+        animation-delay: 1200ms, 2.1s;
+    }
+    .hm-reveal {
+        animation: hm-fade-up 700ms var(--ease-brand) both;
+    }
+    @supports (animation-timeline: view()) {
+        .hm-reveal {
+            animation-timeline: view();
+            animation-range: entry 0% cover 25%;
+        }
+    }
+
+    .hm-tile {
+        transition:
+            transform 300ms var(--ease-brand),
+            box-shadow 300ms var(--ease-brand);
+    }
+    @media (hover: hover) {
+        .hm-tile:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 18px 40px -20px rgb(24 23 35 / 0.45);
+        }
+    }
+    /* Pipeline tile: bars fill from a stub to their real value on hover. */
+    .hm-bar {
+        display: block;
+        height: 100%;
+        width: 14%;
+        border-radius: 999px;
+        transition: width 900ms var(--ease-brand);
+    }
+    .hm-tile:hover .hm-bar {
+        width: var(--w);
+    }
+    /* Final CTA: the bubble rises when the panel is hovered. */
+    .hm-peek {
+        transition: transform 400ms var(--ease-brand);
+    }
+    .hm-cta-box:hover .hm-peek {
+        transform: translateY(-36px) rotate(-4deg);
+    }
+
+    @keyframes hm-fade-up {
+        from {
+            opacity: 0;
+            transform: translateY(12px);
+        }
+        to {
+            opacity: 1;
+            transform: none;
+        }
+    }
+    @keyframes hm-word-in {
+        from {
+            opacity: 0;
+            transform: translateY(40%) rotate(2deg);
+        }
+        to {
+            opacity: 1;
+            transform: none;
+        }
+    }
+    @keyframes hm-marquee {
+        from {
+            transform: translateX(0);
+        }
+        to {
+            transform: translateX(-50%);
+        }
+    }
+    @keyframes hm-floaty {
+        0%,
+        100% {
+            transform: translateY(0);
+        }
+        50% {
+            transform: translateY(-10px);
+        }
+    }
+    @keyframes hm-pop-in {
+        0% {
+            opacity: 0;
+            transform: scale(0.8) translateY(20px);
+        }
+        100% {
+            opacity: 1;
+            transform: none;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .hm-screen,
+        .hm-word,
+        .hm-marquee,
+        .hm-toast,
+        .hm-reveal {
+            animation: none !important;
+        }
+        .hm-tile,
+        .hm-bar,
+        .hm-peek {
+            transition: none !important;
+        }
+        .hm-tile:hover {
+            transform: none;
+        }
+        .hm-bar {
+            width: var(--w);
+        }
+    }
+}
