@@ -22,7 +22,7 @@ const examplePayload = `{
   "external_id": "1001",
   "number": "#1001",
   "status": "paid",
-  "currency": "USD",
+  "currency": "AED",
   "placed_at": "2026-12-21T14:05:00Z",
   "customer": {
     "email": "jane@example.com",

@@ -1,0 +1,371 @@
+<!doctype html>
+<!-- Source for docs/ClearPopz-CRM-Order-API.pdf. Rebuild: see docs/api/build-pdf.ps1 -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ClearPopz CRM — Order API v1</title>
+<link rel="stylesheet" href="https://fonts.bunny.net/css?family=poppins:300,400,500,600,700|dm-mono:400,500">
+<style>
+:root {
+    --teal: #205557; --ink: #181723; --cream: #f5f2e8; --lime: #d2e842;
+    --signal: #f03d2a; --lilac: #c9a4d8; --muted: #5d5b68; --line: #dcd8c9; --card: #fbfaf5;
+}
+@page {
+    size: A4; margin: 20mm 18mm 22mm;
+    @bottom-left { content: "ClearPopz CRM · Order API v1"; font: 500 7.5pt 'DM Mono', monospace; letter-spacing: .12em; text-transform: uppercase; color: #5d5b68; }
+    @bottom-right { content: counter(page); font: 500 8pt 'DM Mono', monospace; color: #5d5b68; }
+}
+@page cover { margin: 0; @bottom-left { content: none; } @bottom-right { content: none; } }
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; font: 400 10pt/1.6 'Poppins', Arial, sans-serif; color: var(--ink); }
+h1, h2, h3 { font-weight: 600; letter-spacing: -.02em; line-height: 1.1; margin: 0; }
+h2 { font-size: 24pt; font-weight: 700; margin-bottom: 4mm; }
+h2::after { content: "."; color: var(--signal); }
+h3 { font-size: 12.5pt; margin: 7mm 0 2mm; break-after: avoid; }
+p { margin: 0 0 3mm; }
+a { color: var(--teal); }
+code, pre, .mono { font-family: 'DM Mono', Consolas, monospace; }
+code { font-size: 8.8pt; background: #ebe7d8; padding: .5pt 3pt; border-radius: 3pt; }
+.eyebrow { font: 500 7.5pt 'DM Mono', monospace; letter-spacing: .22em; text-transform: uppercase; color: var(--teal); display: flex; align-items: center; gap: 3mm; margin-bottom: 3mm; }
+.eyebrow::before { content: ""; width: 7mm; height: .6mm; background: var(--signal); }
+section { break-before: auto; margin-top: 13mm; }
+.cover + section, section.page { break-before: page; margin-top: 0; }
+.eyebrow, h2 { break-after: avoid; }
+section.flow { break-before: auto; margin-top: 10mm; }
+.lead { font-size: 11.5pt; color: var(--muted); max-width: 150mm; }
+
+/* Cover */
+.cover { page: cover; break-before: auto; height: 297mm; background: var(--ink); color: var(--cream); padding: 22mm 20mm; display: flex; flex-direction: column; position: relative; overflow: hidden; }
+.brand { display: flex; align-items: center; gap: 3.5mm; font-size: 17pt; font-weight: 600; letter-spacing: -.02em; }
+.brand svg { width: 10mm; height: 10mm; color: var(--lime); }
+.brand small { font: 500 7.5pt 'DM Mono', monospace; letter-spacing: .2em; color: var(--lime); }
+.cover .eyebrow { color: var(--lime); margin-top: 62mm; }
+.cover h1 { font-size: 62pt; font-weight: 700; line-height: .98; letter-spacing: -.03em; }
+.cover h1 span { color: var(--signal); }
+.cover p { font-size: 13pt; color: #c9c6c1; max-width: 120mm; margin-top: 8mm; }
+.cover .meta { margin-top: auto; display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 14mm; position: relative; z-index: 1; }
+.cover .meta div { border-top: .5mm solid var(--cream); padding-top: 2.5mm; }
+.cover .meta b { display: block; font: 500 7pt 'DM Mono', monospace; letter-spacing: .2em; text-transform: uppercase; color: #9d9a99; margin-bottom: 1mm; }
+.cover .meta span { font: 500 10pt 'DM Mono', monospace; color: var(--lime); }
+.cover .bubble { position: absolute; right: -38mm; bottom: -52mm; width: 170mm; height: 170mm; color: var(--teal); }
+.spectrum { position: absolute; left: 0; right: 0; bottom: 0; height: 2.5mm; background: linear-gradient(90deg, var(--ink), var(--signal) 16%, #4e91d4 33%, var(--lilac) 50%, var(--lime) 66%, var(--teal) 83%, var(--cream)); }
+
+/* Blocks */
+pre { background: var(--ink); color: #ece9df; font-size: 8.3pt; line-height: 1.55; padding: 5mm 6mm; border-radius: 4mm; margin: 0 0 4mm; white-space: pre-wrap; break-inside: avoid; }
+pre .k { color: var(--lime); } pre .c { color: #9d9a99; } pre .s { color: var(--lilac); }
+pre[data-label]::before { content: attr(data-label); display: block; font-size: 7pt; letter-spacing: .2em; text-transform: uppercase; color: var(--lime); margin-bottom: 3mm; }
+table { width: 100%; border-collapse: collapse; font-size: 8.8pt; margin: 0 0 4mm; }
+th { font: 500 7pt 'DM Mono', monospace; letter-spacing: .14em; text-transform: uppercase; text-align: left; color: var(--muted); border-bottom: .4mm solid var(--ink); padding: 0 2mm 2mm 0; }
+td { border-bottom: .2mm solid var(--line); padding: 2.2mm 2mm 2.2mm 0; vertical-align: top; }
+tr { break-inside: avoid; }
+td:first-child { white-space: nowrap; }
+.req { font: 500 6.5pt 'DM Mono', monospace; letter-spacing: .1em; text-transform: uppercase; background: var(--ink); color: var(--lime); border-radius: 10mm; padding: .6mm 2.2mm; }
+.opt { font: 500 6.5pt 'DM Mono', monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.endpoint { display: flex; align-items: center; gap: 4mm; background: var(--teal); color: var(--cream); border-radius: 4mm; padding: 4.5mm 6mm; font: 500 11pt 'DM Mono', monospace; margin-bottom: 5mm; }
+.endpoint b { background: var(--lime); color: var(--ink); border-radius: 10mm; padding: .8mm 3.5mm; font-size: 8.5pt; }
+.note { border-left: 1mm solid var(--lime); background: var(--card); padding: 3.5mm 5mm; border-radius: 0 3mm 3mm 0; margin: 0 0 4mm; break-inside: avoid; }
+.note.warn { border-color: var(--signal); }
+.note b { font-weight: 600; }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; margin: 5mm 0; }
+.steps div { background: var(--card); border: .2mm solid var(--line); border-radius: 4mm; padding: 5mm; }
+.steps .n { font: 500 8pt 'DM Mono', monospace; color: var(--teal); }
+.steps h4 { margin: 1.5mm 0; font-size: 11pt; font-weight: 600; letter-spacing: -.01em; }
+.steps p { margin: 0; font-size: 8.8pt; color: var(--muted); }
+.code { font: 500 9pt 'DM Mono', monospace; }
+ul { margin: 0 0 3mm; padding-left: 5mm; } li { margin-bottom: 1.2mm; }
+.check { list-style: none; padding: 0; } .check li { padding-left: 7mm; position: relative; margin-bottom: 1.5mm; }
+.check li::before { content: ""; position: absolute; left: 0; top: 1mm; width: 3.4mm; height: 3.4mm; border: .4mm solid var(--ink); border-radius: 1mm; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+    <div class="brand">
+        <svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="16" stroke="currentColor" stroke-width="4"/><path d="M13 18a8 8 0 0 1 6-6" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg>
+        ClearPopz <small>CRM</small>
+    </div>
+    <div class="eyebrow">Developer documentation</div>
+    <h1>Order API<span>.</span></h1>
+    <p>How to send every order placed on the website to the ClearPopz CRM, with one request per order.</p>
+    <div class="meta">
+        <div><b>Version</b><span>v1</span></div>
+        <div><b>Base URL</b><span>https://crm.clearpopz.com/api/v1</span></div>
+        <div><b>Issued</b><span>28 Dec 2026</span></div>
+    </div>
+    <svg class="bubble" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="16" stroke="currentColor" stroke-width="4"/><path d="M13 18a8 8 0 0 1 6-6" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg>
+    <div class="spectrum"></div>
+</div>
+
+<section>
+    <div class="eyebrow">01 — Overview</div>
+    <h2>One request per order</h2>
+    <p class="lead">When a customer checks out, the website sends the order to the CRM as JSON. The CRM stores the order, matches it to the customer by email, and creates the customer if they are new.</p>
+
+    <div class="steps">
+        <div><span class="n">01</span><h4>Customer checks out</h4><p>Your server sends the order to the CRM once it has been placed.</p></div>
+        <div><span class="n">02</span><h4>Customer is matched</h4><p>A known email joins that contact's history. A new email creates a contact, and their company if you send one.</p></div>
+        <div><span class="n">03</span><h4>Order appears in the CRM</h4><p>Staff see it straight away with its items, totals and addresses.</p></div>
+    </div>
+
+    <h3>At a glance</h3>
+    <table>
+        <tr><td>Endpoint</td><td><code>POST https://crm.clearpopz.com/api/v1/orders</code></td></tr>
+        <tr><td>Format</td><td>JSON request and response, UTF-8, over HTTPS only</td></tr>
+        <tr><td>Authentication</td><td>API key sent as a Bearer token</td></tr>
+        <tr><td>Idempotency</td><td>Keyed on your <code>external_id</code>: sending an order again updates it, never duplicates it</td></tr>
+        <tr><td>Rate limit</td><td>120 requests per minute</td></tr>
+        <tr><td>Direction</td><td>Website to CRM only. There are no read endpoints or webhooks in v1.</td></tr>
+    </table>
+
+    <h3>Authentication</h3>
+    <p>ClearPopz will give you an API key, created in the CRM under <b>Settings → API keys</b>. The key is shown once when it is created. Send it on every request, along with <code>Accept: application/json</code> so that errors come back as JSON:</p>
+    <pre>Authorization: Bearer <span class="s">&lt;your API key&gt;</span>
+Content-Type: application/json
+Accept: application/json</pre>
+    <div class="note warn"><b>Keep the key on your server.</b> Call the API from your backend (for example in the order-completed hook), never from browser JavaScript, and keep the key out of source control. If a key leaks, ask ClearPopz to revoke it and issue a new one; revoking takes effect immediately.</div>
+</section>
+
+<section class="page">
+    <div class="eyebrow">02 — Create or update an order</div>
+    <h2>Sending an order</h2>
+    <div class="endpoint"><b>POST</b> /api/v1/orders</div>
+
+    <pre data-label="Example request"><span class="k">POST</span> https://crm.clearpopz.com/api/v1/orders   <span class="c">// plus the three headers from section 01</span>
+
+{
+  <span class="k">"external_id"</span>: <span class="s">"1001"</span>,
+  <span class="k">"number"</span>: <span class="s">"#1001"</span>,
+  <span class="k">"status"</span>: <span class="s">"paid"</span>,
+  <span class="k">"currency"</span>: <span class="s">"AED"</span>,
+  <span class="k">"placed_at"</span>: <span class="s">"2026-12-28T14:05:00Z"</span>,
+  <span class="k">"customer"</span>: {
+    <span class="k">"email"</span>: <span class="s">"jane@example.com"</span>,
+    <span class="k">"first_name"</span>: <span class="s">"Jane"</span>,
+    <span class="k">"last_name"</span>: <span class="s">"Doe"</span>,
+    <span class="k">"phone"</span>: <span class="s">"+971 50 000 0000"</span>,
+    <span class="k">"company"</span>: <span class="s">"Acme Ltd"</span>
+  },
+  <span class="k">"items"</span>: [
+    { <span class="k">"sku"</span>: <span class="s">"POP-01"</span>, <span class="k">"name"</span>: <span class="s">"Popz Classic"</span>, <span class="k">"quantity"</span>: 2, <span class="k">"unit_price"</span>: 12.50 },
+    { <span class="k">"sku"</span>: <span class="s">"POP-07"</span>, <span class="k">"name"</span>: <span class="s">"Popz Party Pack"</span>, <span class="k">"quantity"</span>: 1, <span class="k">"unit_price"</span>: 39.00 }
+  ],
+  <span class="k">"subtotal"</span>: 64.00, <span class="k">"discount"</span>: 5.00, <span class="k">"shipping"</span>: 4.99, <span class="k">"tax"</span>: 3.20,
+  <span class="k">"total"</span>: 67.19,
+  <span class="k">"shipping_address"</span>: {
+    <span class="k">"name"</span>: <span class="s">"Jane Doe"</span>, <span class="k">"line1"</span>: <span class="s">"1 High Street"</span>, <span class="k">"city"</span>: <span class="s">"Dubai"</span>,
+    <span class="k">"postal_code"</span>: <span class="s">"00000"</span>, <span class="k">"country"</span>: <span class="s">"AE"</span>
+  },
+  <span class="k">"customer_note"</span>: <span class="s">"Please deliver before noon."</span>
+}</pre>
+
+    <pre data-label="Response · 201 Created">{
+  <span class="k">"id"</span>: 42,              <span class="c">// the order's id in the CRM</span>
+  <span class="k">"external_id"</span>: <span class="s">"1001"</span>,  <span class="c">// your id, echoed back</span>
+  <span class="k">"status"</span>: <span class="s">"paid"</span>,
+  <span class="k">"contact_id"</span>: 17,      <span class="c">// the customer's id in the CRM</span>
+  <span class="k">"created"</span>: true        <span class="c">// false when an existing order was updated</span>
+}</pre>
+    <p>A new order returns <span class="code">201 Created</span>; an <code>external_id</code> the CRM already has returns <span class="code">200 OK</span> with <code>"created": false</code>.</p>
+</section>
+
+<section class="page">
+    <div class="eyebrow">03 — Field reference</div>
+    <h2>Request fields</h2>
+    <p>Amounts are plain numbers in the order's currency, in major units (<code>12.50</code>, not <code>1250</code>), each from 0 to 9,999,999,999.99.</p>
+
+    <h3>Order</h3>
+    <table>
+        <tr><th>Field</th><th>Type</th><th></th><th>Notes</th></tr>
+        <tr><td><code>external_id</code></td><td>string</td><td><span class="req">Required</span></td><td>Your unique, permanent id for the order (max 191 characters). This is the idempotency key, so it must never change or be reused.</td></tr>
+        <tr><td><code>number</code></td><td>string</td><td><span class="opt">Optional</span></td><td>The order number shown to people, e.g. <code>#1001</code>. Staff see this in the CRM; without it they see <code>external_id</code>.</td></tr>
+        <tr><td><code>status</code></td><td>string</td><td><span class="opt">Optional</span></td><td>One of <code>pending</code>, <code>paid</code>, <code>fulfilled</code>, <code>cancelled</code>, <code>refunded</code>. A new order without a status is <code>pending</code>.</td></tr>
+        <tr><td><code>currency</code></td><td>string</td><td><span class="opt">Optional</span></td><td>3-letter ISO 4217 code. Defaults to the CRM's currency, currently <code>AED</code>.</td></tr>
+        <tr><td><code>placed_at</code></td><td>string</td><td><span class="opt">Optional</span></td><td>When the order was placed, ISO 8601 with a timezone, e.g. <code>2026-12-28T14:05:00Z</code>. Defaults to the time the CRM first receives the order.</td></tr>
+        <tr><td><code>total</code></td><td>number</td><td><span class="req">Required</span></td><td>The amount the customer pays. Stored exactly as sent; the CRM does not recalculate it.</td></tr>
+        <tr><td><code>subtotal</code></td><td>number</td><td><span class="opt">Optional</span></td><td>Items total before discount, shipping and tax. If omitted, the CRM adds up <code>quantity × unit_price</code>.</td></tr>
+        <tr><td><code>discount</code><br><code>shipping</code><br><code>tax</code></td><td>number</td><td><span class="opt">Optional</span></td><td>Each defaults to 0. Send <code>discount</code> as a positive number.</td></tr>
+        <tr><td><code>customer_note</code></td><td>string</td><td><span class="opt">Optional</span></td><td>The customer's note at checkout (max 5,000 characters).</td></tr>
+    </table>
+
+    <h3>customer</h3>
+    <table>
+        <tr><th>Field</th><th>Type</th><th></th><th>Notes</th></tr>
+        <tr><td><code>customer.email</code></td><td>string</td><td><span class="req">Required</span></td><td>Identifies the customer. Matching ignores upper and lower case.</td></tr>
+        <tr><td><code>customer.first_name</code><br><code>customer.last_name</code></td><td>string</td><td><span class="opt">Optional</span></td><td>Recommended. If a new customer has no first name, the CRM uses the part of the email before the @.</td></tr>
+        <tr><td><code>customer.phone</code></td><td>string</td><td><span class="opt">Optional</span></td><td>Max 50 characters, any format.</td></tr>
+        <tr><td><code>customer.company</code></td><td>string</td><td><span class="opt">Optional</span></td><td>Company name. Matched to an existing company by exact name, or created.</td></tr>
+    </table>
+
+    <h3>items</h3>
+    <p>An array of 1 to 500 line items.</p>
+    <table>
+        <tr><th>Field</th><th>Type</th><th></th><th>Notes</th></tr>
+        <tr><td><code>items[].name</code></td><td>string</td><td><span class="req">Required</span></td><td>Product name as the customer saw it.</td></tr>
+        <tr><td><code>items[].quantity</code></td><td>integer</td><td><span class="req">Required</span></td><td>Whole number, 1 or more.</td></tr>
+        <tr><td><code>items[].unit_price</code></td><td>number</td><td><span class="req">Required</span></td><td>Price of one unit. The CRM calculates the line total.</td></tr>
+        <tr><td><code>items[].sku</code></td><td>string</td><td><span class="opt">Optional</span></td><td>Your product code.</td></tr>
+    </table>
+
+    <h3>shipping_address and billing_address</h3>
+    <p>Both optional. Each is a flat object of up to 12 text fields (max 255 characters each). Use these keys so the CRM shows the address in postal order; any other keys are kept and shown after them.</p>
+    <table>
+        <tr><th>Key</th><th>Example</th><th>Key</th><th>Example</th></tr>
+        <tr><td><code>name</code></td><td>Jane Doe</td><td><code>state</code></td><td>Dubai</td></tr>
+        <tr><td><code>line1</code></td><td>1 High Street</td><td><code>postal_code</code></td><td>00000</td></tr>
+        <tr><td><code>line2</code></td><td>Apartment 4</td><td><code>country</code></td><td>AE</td></tr>
+        <tr><td><code>city</code></td><td>Dubai</td><td></td><td></td></tr>
+    </table>
+</section>
+
+<section>
+    <div class="eyebrow">04 — Behaviour</div>
+    <h2>Updates and retries</h2>
+    <p class="lead">The same request both creates and updates. That makes retries safe and gives you one way to report every change to an order.</p>
+
+    <h3>Sending an order again</h3>
+    <p>When the CRM already has an order with that <code>external_id</code>, it updates it in place:</p>
+    <ul>
+        <li><b>Items are replaced</b> with the list you send, so always send the complete list.</li>
+        <li><b>Totals are replaced</b>: <code>total</code>, <code>subtotal</code>, <code>discount</code>, <code>shipping</code> and <code>tax</code> take the values in the request, and an omitted <code>discount</code>, <code>shipping</code> or <code>tax</code> becomes 0.</li>
+        <li><b>These fields only change if you send them</b>: <code>status</code>, <code>number</code>, <code>currency</code>, <code>placed_at</code>, both addresses and <code>customer_note</code>. Leaving one out keeps its current value.</li>
+    </ul>
+    <div class="note"><b>Always send the full order.</b> The simplest reliable integration builds the same complete payload every time, at checkout and on every later change, and only the values differ.</div>
+
+    <h3>Status changes</h3>
+    <p>To tell the CRM an order has been paid, shipped, cancelled or refunded, send the order again with the new <code>status</code>.</p>
+    <table>
+        <tr><th>Status</th><th>Meaning</th><th>Counts as revenue</th></tr>
+        <tr><td><code>pending</code></td><td>Placed, awaiting payment</td><td>No</td></tr>
+        <tr><td><code>paid</code></td><td>Payment received</td><td>Yes</td></tr>
+        <tr><td><code>fulfilled</code></td><td>Shipped or delivered</td><td>Yes</td></tr>
+        <tr><td><code>cancelled</code></td><td>Cancelled before completion</td><td>No</td></tr>
+        <tr><td><code>refunded</code></td><td>Money returned to the customer</td><td>No</td></tr>
+    </table>
+    <div class="note warn"><b>Staff can also change orders in the CRM.</b> They can change any order's status, and edit the contents of an order while it is <code>pending</code>. Sending the order again overwrites those changes with what you send, so treat the website as the source of truth and avoid re-sending orders that have not changed.</div>
+
+    <h3>How customers are matched</h3>
+    <ul>
+        <li>The customer is found by <code>customer.email</code>. If nobody has that email, a new contact is created.</li>
+        <li>An existing contact's details are <b>never overwritten</b>. The CRM only fills in a phone number, last name or company that is currently blank.</li>
+        <li>Anyone who places an order is marked as a customer in the CRM.</li>
+    </ul>
+
+    <h3>Retries and timeouts</h3>
+    <ul>
+        <li>Retry on a network error, a timeout, <span class="code">429</span> or any <span class="code">5xx</span>, waiting longer between attempts (for example 5 seconds, 30 seconds, 5 minutes). Retrying is always safe.</li>
+        <li>Do not retry <span class="code">401</span>, <span class="code">403</span> or <span class="code">422</span>; the request needs fixing first.</li>
+        <li>Send the order from a background job or queue so that a slow or failed call never delays the customer's checkout.</li>
+    </ul>
+</section>
+
+<section class="page">
+    <div class="eyebrow">05 — Errors</div>
+    <h2>Responses and errors</h2>
+    <table>
+        <tr><th>Status</th><th>Meaning</th><th>What to do</th></tr>
+        <tr><td><span class="code">201 Created</span></td><td>New order stored</td><td>Done</td></tr>
+        <tr><td><span class="code">200 OK</span></td><td>Existing order updated</td><td>Done</td></tr>
+        <tr><td><span class="code">401 Unauthorized</span></td><td>Key missing, mistyped or revoked</td><td>Check the <code>Authorization</code> header; ask ClearPopz for a new key</td></tr>
+        <tr><td><span class="code">403 Forbidden</span></td><td>The key is not allowed to send orders</td><td>Ask ClearPopz for a key from Settings → API keys</td></tr>
+        <tr><td><span class="code">422 Unprocessable</span></td><td>One or more fields are invalid</td><td>Fix the fields listed in <code>errors</code>; do not retry unchanged</td></tr>
+        <tr><td><span class="code">429 Too Many Requests</span></td><td>More than 120 requests in a minute</td><td>Wait for the number of seconds in the <code>Retry-After</code> header, then retry</td></tr>
+        <tr><td><span class="code">5xx</span></td><td>Problem on the CRM side</td><td>Retry with a growing delay; report it if it persists</td></tr>
+    </table>
+
+    <h3>Validation errors</h3>
+    <p>A <span class="code">422</span> lists every invalid field, using the same dotted names as this document. Nothing is saved when a request fails validation.</p>
+    <pre data-label="Response · 422 Unprocessable Content">{
+  <span class="k">"message"</span>: <span class="s">"The customer.email field is required. (and 1 more error)"</span>,
+  <span class="k">"errors"</span>: {
+    <span class="k">"customer.email"</span>: [<span class="s">"The customer.email field is required."</span>],
+    <span class="k">"items.0.quantity"</span>: [<span class="s">"The items.0.quantity field must be at least 1."</span>]
+  }
+}</pre>
+    <pre data-label="Response · 401 Unauthorized">{ <span class="k">"message"</span>: <span class="s">"Unauthenticated."</span> }</pre>
+
+    <h3>Rate limit</h3>
+    <p>Up to 120 requests per minute. Every response carries <code>X-RateLimit-Limit</code> and <code>X-RateLimit-Remaining</code> headers. Normal checkout traffic stays far below this; pace any bulk import of past orders to about one request per second.</p>
+</section>
+
+<section class="page">
+    <div class="eyebrow">06 — Code samples</div>
+    <h2>Examples</h2>
+    <p>Each sample sends the same minimal order. Read the key from an environment variable rather than writing it into the code.</p>
+
+    <pre data-label="cURL">curl -X POST https://crm.clearpopz.com/api/v1/orders \
+  -H <span class="s">"Authorization: Bearer $CLEARPOPZ_CRM_KEY"</span> \
+  -H <span class="s">"Content-Type: application/json"</span> \
+  -H <span class="s">"Accept: application/json"</span> \
+  -d <span class="s">'{
+    "external_id": "1001",
+    "status": "paid",
+    "customer": { "email": "jane@example.com", "first_name": "Jane" },
+    "items": [{ "name": "Popz Classic", "quantity": 2, "unit_price": 12.50 }],
+    "total": 25.00
+  }'</span></pre>
+
+    <pre data-label="PHP (cURL extension)">$ch = curl_init(<span class="s">'https://crm.clearpopz.com/api/v1/orders'</span>);
+curl_setopt_array($ch, [
+    CURLOPT_POST =&gt; true,
+    CURLOPT_RETURNTRANSFER =&gt; true,
+    CURLOPT_TIMEOUT =&gt; 10,
+    CURLOPT_HTTPHEADER =&gt; [
+        <span class="s">'Authorization: Bearer '</span> . getenv(<span class="s">'CLEARPOPZ_CRM_KEY'</span>),
+        <span class="s">'Content-Type: application/json'</span>,
+        <span class="s">'Accept: application/json'</span>,
+    ],
+    CURLOPT_POSTFIELDS =&gt; json_encode([
+        <span class="s">'external_id'</span> =&gt; (string) $order-&gt;id,
+        <span class="s">'status'</span> =&gt; <span class="s">'paid'</span>,
+        <span class="s">'customer'</span> =&gt; [<span class="s">'email'</span> =&gt; $order-&gt;email, <span class="s">'first_name'</span> =&gt; $order-&gt;firstName],
+        <span class="s">'items'</span> =&gt; [[<span class="s">'name'</span> =&gt; <span class="s">'Popz Classic'</span>, <span class="s">'quantity'</span> =&gt; 2, <span class="s">'unit_price'</span> =&gt; 12.50]],
+        <span class="s">'total'</span> =&gt; 25.00,
+    ]),
+]);
+$body = curl_exec($ch);
+$status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+
+<span class="c">// 200 or 201: done. 429 or 5xx (or $body === false): queue a retry. Anything else: log $body.</span></pre>
+
+    <pre data-label="Node.js 18+ (server-side)"><span class="k">const</span> res = <span class="k">await</span> fetch(<span class="s">'https://crm.clearpopz.com/api/v1/orders'</span>, {
+  method: <span class="s">'POST'</span>,
+  headers: {
+    Authorization: <span class="s">`Bearer ${process.env.CLEARPOPZ_CRM_KEY}`</span>,
+    <span class="s">'Content-Type'</span>: <span class="s">'application/json'</span>,
+    Accept: <span class="s">'application/json'</span>,
+  },
+  body: JSON.stringify({
+    external_id: String(order.id),
+    status: <span class="s">'paid'</span>,
+    customer: { email: order.email, first_name: order.firstName },
+    items: [{ name: <span class="s">'Popz Classic'</span>, quantity: 2, unit_price: 12.5 }],
+    total: 25,
+  }),
+});
+
+<span class="k">if</span> (res.status === 429 || res.status &gt;= 500) <span class="k">throw new</span> Error(<span class="s">'retry later'</span>);
+<span class="k">if</span> (!res.ok) console.error(<span class="k">await</span> res.json()); <span class="c">// 401, 403 or 422: fix before resending</span></pre>
+</section>
+
+<section>
+    <div class="eyebrow">07 — Go-live</div>
+    <h2>Integration checklist</h2>
+    <ul class="check">
+        <li>The API key is stored as a server-side secret, not in the browser or the repository.</li>
+        <li>Every request sends the <code>Authorization</code>, <code>Content-Type</code> and <code>Accept</code> headers.</li>
+        <li><code>external_id</code> is the website's permanent order id, sent as a string, and never reused.</li>
+        <li>The order is sent when it is placed, and again in full whenever its status changes.</li>
+        <li>Each request contains the complete item list and all totals.</li>
+        <li><code>placed_at</code> includes a timezone, and amounts are in major units.</li>
+        <li>Sending runs in a background job, with retries on timeouts, <span class="code">429</span> and <span class="code">5xx</span>.</li>
+        <li><span class="code">401</span>, <span class="code">403</span> and <span class="code">422</span> responses are logged with their body and raise an alert.</li>
+        <li>A test order was sent, seen in the CRM, then re-sent to confirm it updates, not duplicates.</li>
+    </ul>
+
+    <h3>Testing and support</h3>
+    <p>There is no separate sandbox in v1: test requests go to the live CRM. Use an obviously fake customer (for example an <code>@example.com</code> email) and an <code>external_id</code> with a prefix such as <code>test-</code>, and tell ClearPopz which test orders to remove afterwards. For a key, or anything here that does not match what you see, contact ClearPopz with the <code>external_id</code>, the time of the request and the response body.</p>
+</section>
+
+</body>
+</html>

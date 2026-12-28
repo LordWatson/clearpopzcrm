@@ -130,8 +130,8 @@ function ProductPreview() {
                     <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                         {(
                             [
-                                ['Revenue this month', '$18,420', true],
-                                ['Open pipeline', '$42,900', false],
+                                ['Revenue this month', 'AED 18,420', true],
+                                ['Open pipeline', 'AED 42,900', false],
                                 ['Tasks due', '04', false],
                             ] as const
                         ).map(([label, value, ink]) => (
@@ -184,9 +184,9 @@ function ProductPreview() {
                             </span>
                             {(
                                 [
-                                    ['#2041', 'Jane Doe', 'Paid', '$64.00'],
-                                    ['#2040', 'Sam Rivera', 'Fulfilled', '$128.50'],
-                                    ['#2039', 'Acme Ltd', 'Pending', '$412.00'],
+                                    ['#2041', 'Jane Doe', 'Paid', 'AED 64.00'],
+                                    ['#2040', 'Sam Rivera', 'Fulfilled', 'AED 128.50'],
+                                    ['#2039', 'Acme Ltd', 'Pending', 'AED 412.00'],
                                 ] as const
                             ).map(([number, name, status, total]) => (
                                 <span
@@ -403,7 +403,7 @@ export default function Welcome() {
                                 </div>
                                 <div className="hm-toast hm-toast-2 absolute top-14 right-0 flex items-center gap-3 rounded-[18px] bg-ink px-4 py-3 text-sm leading-snug text-cream shadow-[0_12px_30px_-12px_rgb(24_23_35/0.5)]">
                                     <span className="font-mono text-xl font-medium text-lime">
-                                        $8,400
+                                        AED 8,400
                                     </span>
                                     <span className="flex flex-col">
                                         <b className="font-semibold">
